@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百寺行记</title>
+<meta name="description" content="记录我走过的世界一百座寺庙：时间、地点，与当时的心。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23a63d2f'/%3E%3Ctext x='32' y='29' font-size='24' text-anchor='middle' fill='%23fbf5e9' font-family='serif'%3E%E7%99%BE%3C/text%3E%3Ctext x='32' y='54' font-size='24' text-anchor='middle' fill='%23fbf5e9' font-family='serif'%3E%E5%AF%BA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208.1">
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="seal" aria-hidden="true"><span>百</span><span>寺</span></span>
+    <span class="brand-name" data-site="name">百寺行记</span>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="index.html" aria-current="page">行记</a>
+    <a href="wishlist.html">下一程</a>
+    <a href="about.html">关于</a>
+  </nav>
+</header>
+
+<main id="main-content" class="home-wrap">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-interior">
+      <div class="hero-intro">
+        <h1 class="hero-title" id="home-title" data-site="name">百寺行记</h1>
+        <p class="hero-en" lang="en" data-site="en">One Hundred Temples</p>
+        <p class="hero-tagline" data-site="tagline">把走过的每一座寺庙，都写成一段可以回去的路。</p>
+        <a class="journal-link" href="#journals"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"></use></svg>翻阅行记</a>
+      </div>
+      <div id="featured-post" class="featured-post"></div>
+    </div>
+  </section>
+
+  <section class="journey" aria-label="百寺旅程进度">
+    <div class="progress-num"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg><span class="progress-label">百寺足迹</span><span id="progress-current">0</span><span class="progress-total">/ <span data-site="total">100</span> 座</span></div>
+    <div class="progress-bar" role="progressbar" aria-label="寺庙记录进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-fill"></i></div>
+    <p class="progress-note" id="progress-note"></p>
+  </section>
+
+  <section class="posts" id="journals" aria-labelledby="journals-title">
+    <div class="section-heading">
+      <div class="section-label">
+        <h2 class="section-title" id="journals-title">一路行记</h2>
+        <p id="post-count" class="post-count" role="status"></p>
+      </div>
+      <div class="chips" id="country-chips" role="group" aria-label="按国家筛选行记"></div>
+    </div>
+    <div class="grid" id="post-grid"></div>
+    <noscript><p>请开启 JavaScript 查看游记。你也可以先读读<a href="about.html">这个计划的由来</a>。</p></noscript>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span class="seal seal-sm" aria-hidden="true"><span>百</span><span>寺</span></span>
+  <p>© <span id="footer-year"></span> <span class="footer-author" data-site="author"></span><span data-site="name">百寺行记</span></p>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="content/posts.js?v=20261208.2"></script>
+<script src="assets/js/main.js?v=20261208.1"></script>
+</body>
+</html>

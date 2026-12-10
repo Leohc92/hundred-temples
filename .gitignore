@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+
+# 本地备份与开发工具，不随网站发布
+backups/
+.agents/
+.impeccable/
