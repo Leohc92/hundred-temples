@@ -1,0 +1,12 @@
+# Publish only the files and directories served by the site.
+/*
+!/index.html
+!/about.html
+!/post.html
+!/wishlist.html
+!/assets/
+!/content/
+!/media/
+
+# Exclude hidden files inside public directories as well.
+.*

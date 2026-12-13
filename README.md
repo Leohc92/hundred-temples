@@ -1,6 +1,6 @@
 # 百寺行记 · One Hundred Temples
 
-一个部署在 GitHub Pages 上的个人游记博客：目标是记录我走过的世界 100 座寺庙——时间、地点、照片、视频，与当时的心。
+一个个人游记博客，目标是记录我走过的世界 100 座寺庙——时间、地点、照片、视频，与当时的心。
 
 纯静态、零构建、无框架依赖：不需要 Node，不需要任何编译步骤，推送到 GitHub 即可发布。
 
@@ -78,6 +78,27 @@ python3 tools/make_cover.py --title 佛光寺 --subtitle "山西 · 五台山" \
 ## 修改站点信息
 
 站名、英文副题、标语、目标数（100）、页脚署名，都在 `assets/js/config.js` 里改，全站自动生效。
+
+## 部署到 Cloudflare Workers
+
+线上地址为 [hundred-temples.chenyu-wu.workers.dev](https://hundred-temples.chenyu-wu.workers.dev/)。
+
+Workers Static Assets 直接分发仓库中的静态网页。`.assetsignore` 限定上传范围，新增根目录页面时记得加入该文件。
+
+首次部署使用 Cloudflare 控制台上传静态文件。通过控制台更新时，将四个根目录 HTML 文件及 `assets/`、`content/`、`media/` 打包到 ZIP 根目录，再从此 Worker 的 **新部署** 入口上传。
+
+也可以在项目目录用 Wrangler 发布。初次使用 Wrangler 时，在浏览器完成 Cloudflare 授权。
+
+```bash
+npx wrangler@4 login
+npx wrangler@4 deploy
+```
+
+发布成功后，打开 `workers.dev` 地址检查首页与文章。使用 Wrangler 手动更新时，重新运行 `npx wrangler@4 deploy`。
+
+也可以在 Cloudflare 的 **Workers & Pages** 中把 Worker 连接到此 GitHub 仓库。生产分支设为 `main`，构建命令留空，部署命令设为 `npx wrangler@4 deploy`。连接完成后，推送到 `main` 会自动部署。
+
+如果已有托管在 Cloudflare 的域名，可以在 Worker 的 **Settings → Domains & Routes** 里添加 **Custom Domain**。
 
 ## 部署到 GitHub Pages
 
