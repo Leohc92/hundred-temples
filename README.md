@@ -100,6 +100,16 @@ npx wrangler@4 deploy
 
 如果已有托管在 Cloudflare 的域名，可以在 Worker 的 **Settings → Domains & Routes** 里添加 **Custom Domain**。
 
+## 发布到 roambrook.com
+
+将改动提交到 `main` 后，运行 `git push origin main`。Cloudflare Workers 会从
+`Leohc92/hundred-temples` 拉取该提交，执行 `npx wrangler deploy`，更新
+[roambrook.com](https://roambrook.com/) 和 [www.roambrook.com](https://www.roambrook.com/)。
+其他分支不会触发生产部署。
+
+在 Cloudflare 的 **Workers 和 Pages → hundred-temples → 部署** 中可核对提交和构建日志。
+静态文件目录由 `wrangler.jsonc` 指定，`.assetsignore` 控制上传范围。
+
 ## 部署到 GitHub Pages
 
 1. 在 GitHub 新建一个空仓库，比如 `hundred-temples`；
