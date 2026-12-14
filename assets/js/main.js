@@ -70,12 +70,12 @@
     if (featured && posts.length) {
       var latest = posts[0];
       if (latest.cover) {
-        var art = document.createElement("img");
-        art.className = "hero-art";
-        art.alt = "";
-        art.fetchPriority = "high";
-        art.src = latest.cover;
-        $(".hero").prepend(art);
+        var art = '<img class="hero-art" src="' + esc(latest.cover) + '" alt="" fetchpriority="high">';
+        if (latest.coverThumb) {
+          art = '<picture><source media="(max-width: 700px)" srcset="' +
+            esc(latest.coverThumb) + '">' + art + '</picture>';
+        }
+        $(".hero").insertAdjacentHTML("afterbegin", art);
       }
       featured.innerHTML = '<a class="featured-link" href="post.html?slug=' + encodeURIComponent(latest.slug) + '">' +
         '<span class="featured-copy"><span class="featured-meta">' + icon("pin") +
@@ -115,8 +115,9 @@
   }
 
   function cardHTML(p) {
-    var cover = p.cover
-      ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.temple || "") + '" loading="lazy" width="1200" height="800">'
+    var coverSource = p.coverThumb || p.cover;
+    var cover = coverSource
+      ? '<img src="' + esc(coverSource) + '" alt="' + esc(p.temple || "") + '" loading="lazy" decoding="async">'
       : '<div class="cover-fallback"><span>' + esc((p.temple || "寺").charAt(0)) + "</span></div>";
     return '<a class="card" href="post.html?slug=' + encodeURIComponent(p.slug) + '">' +
       '<div class="card-cover">' + cover + "</div>" +
@@ -203,11 +204,17 @@
         var html = window.marked
           ? window.marked.parse(md, { gfm: true, breaks: true })
           : "<pre>" + esc(md) + "</pre>";
-        $("#post-content").innerHTML = html;
-        $("#post-content").setAttribute("aria-busy", "false");
-        Array.prototype.forEach.call($("#post-content").querySelectorAll("img"), function (img) {
+        var content = $("#post-content");
+        var template = document.createElement("template");
+        template.innerHTML = html;
+        // 在插入正文之前设置加载属性，避免浏览器立即请求所有图片。
+        template.content.querySelectorAll("img").forEach(function (img, index) {
+          if (index > 0 && !img.hasAttribute("loading")) img.loading = "lazy";
+          if (!img.hasAttribute("decoding")) img.decoding = "async";
           img.addEventListener("load", updateReading, { once: true });
         });
+        content.replaceChildren(template.content);
+        content.setAttribute("aria-busy", "false");
         var end = document.createElement("div");
         end.className = "end-seal";
         end.textContent = "完";

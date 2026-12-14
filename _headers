@@ -1,0 +1,2 @@
+/media/*.webp
+  Cache-Control: public, max-age=14400
